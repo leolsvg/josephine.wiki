@@ -117,11 +117,11 @@ Perform validation in the UI with per-field feedback.
 Field | Type | Required | Constraints
 -- | -- | -- | --
 Name | string | ✅ | min 1, max 100
-Phone | string | ✅ | min 1, E.164 format
-Email | string | ✅ | min 1, max 100, regex
+Phone | string | ✅ | E.164 format
+Email | string | ✅ | max 100, regex
 Number of Guests | number | ✅ | min 1, max = min(settings.maxGuestsPerBooking, 10)
-Date | string (Europe/Paris) | ✅ | ISO date string- UI prevents invalid dates:• past dates• > 1 month in the future• dates not in effective schedule
-Time | string (Europe/Paris) | ✅ | ISO time string- UI prevents invalid times:• past times• slots not in effective schedule
+Date | string | ✅ | ISO date string<br/>Europe/Paris<br/>UI prevents invalid dates:<br/>- past dates<br/>- > 1 month in the future<br/>- dates not in effective schedule
+Time | string (Europe/Paris) | ✅ | ISO time string<br/>Europe/Paris<br/>UI prevents invalid times:<br/>- past times<br/>- slots not in effective schedule
 Notes | string | ❌ | max 500
 
 
