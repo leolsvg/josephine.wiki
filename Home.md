@@ -1,6 +1,13 @@
-# 📖 Booking System Documentation
+# Infrastructure
 
-## 1. Database Schema (ERD)
+| Component | Purpose | Notes |
+|-----------|---------|-------|
+| **Vercel Hosting** | Frontend and serverless functions | Handles both website pages and booking API routes; global CDN for fast delivery |
+| **Supabase (PostgreSQL + Auth)** | Booking & user data | Stores bookings, users, website settings (menus, events, etc.), and audit logs; handles user authentication |
+| **Redis (Upstash)** | Rate limiting / caching | Stores booking attempt counters (max 5/hour) or frequently accessed website data |
+| **Resend** | Transactional emails | Sends booking confirmations and admin notifications |
+
+# Database
 
 ```mermaid
 erDiagram
