@@ -53,21 +53,15 @@ erDiagram
 
 ```mermaid
 flowchart TD
-    A[User selects date] --> B[System fetches weekly schedule + exceptions]
-    B --> C[Generate available slots]
-    C --> D[Filter out past slots (based on current time)]
-    D --> E[User selects slot]
-    E --> F{Slot available?}
-    F -- No --> G[Show error: slot taken/unavailable]
-    F -- Yes --> H[Lock slot temporarily]
-    H --> I[User confirms booking]
-    I --> J[Create booking record with pending status]
-    J --> K{Requires payment?}
-    K -- No --> L[Set booking = confirmed]
-    K -- Yes --> M[Redirect to payment gateway]
-    M --> N{Payment success?}
-    N -- Yes --> O[Set booking = confirmed]
-    N -- No --> P[Cancel booking + release slot]
+    A["User selects date"] --> B["System fetches weekly schedule + exceptions"]
+    B --> C["Generate available slots"]
+    C --> D["Filter out past slots (based on current time)"]
+    D --> E["User selects slot"]
+    E --> F{"Slot available?"}
+    F -- No --> G["Show error: slot taken/unavailable"]
+    F -- Yes --> H["Lock slot temporarily"]
+    H --> I["User confirms booking"]
+    I --> J["Create booking record with pending status"]
 ```
 
 ---
