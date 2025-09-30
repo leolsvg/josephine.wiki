@@ -1,3 +1,17 @@
+# Technologies
+
+| Technology | Purpose / Usage |
+|------------|----------------|
+| **Next.js** | Frontend framework for both the website and booking system; supports server-side rendering, static pages, and API routes |
+| **React** | UI library used in the frontend for dynamic components and booking form |
+| **PostgreSQL** | Relational database for storing bookings, users, and website content |
+| **Drizzle ORM** | Type-safe ORM for interacting with PostgreSQL in the backend |
+| **Redis** | Caching and rate limiting for the booking system |
+| **Resend** | Transactional email service for booking confirmations and notifications |
+| **TailwindCSS** | Styling framework for consistent UI design |
+| **Zod** | Schema validation for form inputs and server-side data validation |
+| **Temporal (JS)** | Handling date and time operations safely with timezones (Europe/Paris) |
+
 # Infrastructure
 
 | Component | Purpose | Notes |
