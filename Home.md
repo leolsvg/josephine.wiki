@@ -9,6 +9,7 @@
 | **Redis** | Caching and rate limiting for the booking system |
 | **Resend** | Transactional email service for booking confirmations and notifications |
 | **TailwindCSS** | Styling framework for consistent UI design |
+| **shadcn/ui** | Prebuilt, customizable React components and UI primitives on top of TailwindCSS |
 | **Zod** | Schema validation for form inputs and server-side data validation |
 | **Temporal (JS)** | Handling date and time operations safely with timezones (Europe/Paris) |
 
