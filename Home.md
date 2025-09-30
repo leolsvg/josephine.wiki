@@ -185,3 +185,7 @@ Ensure logs &amp; monitoring for:
 - Rate limit violations
 - Capacity conflicts
 - Duplicate attempts
+
+## 5. Admin
+
+- Admins should be warned of capacity overload when they try to add a booking (phone call)
