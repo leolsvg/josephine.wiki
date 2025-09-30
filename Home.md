@@ -53,7 +53,7 @@ erDiagram
 - Computed from <strong>weekly schedule + exceptions.
 - Used to determine available dates and times.
 
-# 2. Client-Side Validation
+## 2. Client-Side Validation
 
 Perform validation in the UI with per-field feedback.
 
