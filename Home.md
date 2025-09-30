@@ -47,71 +47,62 @@ erDiagram
     }
 ```
 
----
+# Booking Creation Flow
 
-## 2. Booking Creation Flow (User Perspective)
+## 1. Effective Schedule
+- Computed from <strong>weekly schedule + exceptions.
+- Used to determine available dates and times.
 
-```mermaid
-flowchart TD
-    A["User selects date"] --> B["System fetches weekly schedule + exceptions"]
-    B --> C["Generate available slots"]
-    C --> D["Filter out past slots (based on current time)"]
-    D --> E["User selects slot"]
-    E --> F{"Slot available?"}
-    F -- No --> G["Show error: slot taken/unavailable"]
-    F -- Yes --> H["Lock slot temporarily"]
-    H --> I["User confirms booking"]
-    I --> J["Create booking record with pending status"]
-```
+# 2. Client-Side Validation
 
----
+Perform validation in the UI with per-field feedback.
 
-## 3. Checks During Booking Creation
+Field | Type | Required | Constraints
+-- | -- | -- | --
+Name | string | ✅ | min 1, max 100
+Phone | string | ✅ | min 1, E.164 format
+Email | string | ✅ | min 1, max 100, regex
+Number of Guests | number | ✅ | min 1, max = min(settings.maxGuestsPerBooking, 10)
+Date | string (Europe/Paris) | ✅ | ISO date string- UI prevents invalid dates:• past dates• > 1 month in the future• dates not in effective schedule
+Time | string (Europe/Paris) | ✅ | ISO time string- UI prevents invalid times:• past times• slots not in effective schedule
+Notes | string | ❌ | max 500
 
-When a user tries to create a booking:
 
-### **Input validation**
+UI behavior:
+- Calendar picker disables unavailable dates.
+- Slot picker only shows available times.
 
-* ✅ Date is valid and not in the past
-* ✅ Time slot matches business hours (weekly schedule)
-* ✅ Slot duration follows allowed intervals (e.g. 15, 30, 60 min)
+## 3. Server-Side Validation
 
-### **Availability validation**
+Re-validate all client-side rules plus additional checks:
 
-* ✅ Slot not already booked by another user
-* ✅ Slot not blocked by an exception (holiday, maintenance, closed)
-* ✅ Current time < slot start time
+1. Rate Limiting
+  - Max 5 bookings per hour per client.
+1. Duplicate Booking Prevention
+  - Reject if same email + date + time already exists.
+1. Schedule Validation
+  - Ensure selected date &amp; time are open in the <strong>effective schedule
+1. Guest &amp; Capacity Validation
+  - guests &lt;= min(settings.maxGuestsPerBooking, 10)
+  - Total guests for a 1-hour slot ≤ settings.maxCapacityPerHour
+  - Slots are bucketed based on the <strong>start of the effective period</strong> the booking falls into.
+1. Atomic Insert
+  - Capacity check and booking insert are performed in a single transaction to avoid race conditions.
 
-### **User validation**
+## 4. Booking Creation
 
-* ✅ User exists and is authenticated
-* ✅ User is allowed to book (role, account status, quota, etc.)
+If all checks pass:
 
-### **Business rules**
+1. Insert booking into database (transactional).</p>
+2. Send confirmation emails to:
+  - User
+  - Admin
+3. Update UI states:
+  - Pending → Success
+  - Error → Show field-specific or global error messages
 
-* ✅ Prevent double bookings by the same user on overlapping times
-* ✅ Apply maximum booking per day/week/month if configured
-* ✅ Apply cancellation/modification rules if user already has bookings
+Ensure logs &amp; monitoring for:
 
-### **Payment validation (if enabled)**
-
-* ✅ Payment required? → Redirect user to checkout
-* ✅ Store payment transaction ID linked to booking
-* ✅ Confirm booking only after payment success
-
----
-
-## 4. Admin Flow (Optional)
-
-```mermaid
-flowchart TD
-    A[Admin views bookings] --> B[Filter by date/user/status]
-    B --> C{Conflict detected?}
-    C -- Yes --> D[Resolve manually (cancel/modify)]
-    C -- No --> E[Approve/confirm booking]
-    E --> F[Notify user]
-```
-
----
-
-👉 Do you also want me to include **a sequence diagram** (step-by-step between User, System, DB, Payment) so you have both the user flow and technical flow?
+- Rate limit violations
+- Capacity conflicts
+- Duplicate attempts
