@@ -50,44 +50,58 @@ erDiagram
 ```mermaid
 flowchart TD
 
+  %% -----------------------------
+  %% Block declarations
+  %% -----------------------------
   subgraph UI[Client-Side]
-    A[User fills booking form] --> B[Form validation]
-    B -->|Valid| C[Calendar and slot picker with only valid dates and times]
-    B -->|Invalid| BErr[Show field errors]
-    C --> D[Submit booking]
-    UIErr[Show error message]
+    A[User fills booking form]
+    B[Form validation]
+    C[Calendar and slot picker with only valid dates and times]
+    BErr[Show field errors]
+    D[Submit booking]
     UIOk[Show success with pending to success state]
+    UIErr[Show error message]
   end
 
   subgraph Server[Server-Side]
-    D --> E[Re-validate inputs]
-    E -->|Fail| EErr[Return validation error]
-
-    E --> F[Rate limit check, max 5 per hour]
-    F -->|Exceeded| Err[Reject request]
-
-    F --> G[Check duplicates on email, date, and time]
-    G -->|Exists| Err
-
-    G --> H[Check effective schedule from weekly plus exceptions]
-    H -->|Closed| Err
-
-    H --> I[Check guests and capacity, max 10 guests, max capacity per hour]
-    I -->|Exceeded| Err
-
-    I --> J[Atomic booking insert inside transaction]
-    J --> K[Send confirmation emails to user and admin]
-    K --> L[Return success]
+    E[Re-validate inputs]
+    EErr[Return validation error]
+    F[Rate limit check, max 5 per hour]
+    G[Check duplicates on email, date, and time]
+    H[Check effective schedule from weekly plus exceptions]
+    I[Check guests and capacity, max 10 guests, max capacity per hour]
+    J[Atomic booking insert inside transaction]
+    K[Send confirmation emails to user and admin]
+    L[Return success]
+    Err[Reject request]
   end
+
+  %% -----------------------------
+  %% Relations
+  %% -----------------------------
+  A --> B
+  B -->|Valid| C
+  B -->|Invalid| BErr
+  C --> D
+
+  D --> E
+  E -->|Fail| EErr
+  E --> F
+  F -->|Exceeded| Err
+  F --> G
+  G -->|Exists| Err
+  G --> H
+  H -->|Closed| Err
+  H --> I
+  I -->|Exceeded| Err
+  I --> J
+  J --> K
+  K --> L
 
   L --> UIOk
   EErr --> UIErr
-  FErr --> UIErr
-  GErr --> UIErr
-  HErr --> UIErr
-  IErr --> UIErr
-  Err  --> UIErr
-  J -->|Fail| UIErr[Show error state]
+  Err --> UIErr
+  J -->|Fail| UIErr
 ```
 
 # Booking Creation Flow
