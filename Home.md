@@ -89,7 +89,7 @@ flowchart TD
     E[Re-validate inputs]
     EErr[Return validation error]
     F[Rate limit check, max 5 per hour]
-    G[Check duplicates on email, date, and time]
+    G[Check duplicates on email or phone, date, and time]
     H[Check effective schedule from weekly plus exceptions]
     I[Check guests and capacity, max 10 guests, max capacity per hour]
     J[Atomic booking insert inside transaction]
