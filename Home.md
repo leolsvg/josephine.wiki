@@ -117,10 +117,10 @@ flowchart TD
   G --> H
   H -->|Closed| Err
   H --> I
-  I --> M
-  M --> N
   I -->|Exceeded| Err
+  I --> M
   M -->|Exceeded| Err
+  M --> N
   N -->|Exceeded| Err
   N --> J
   J --> K
