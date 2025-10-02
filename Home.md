@@ -93,7 +93,7 @@ flowchart TD
     H[Check effective schedule from weekly plus exceptions]
     I[Check guests limit]
     M[Check service capacity limit]
-    N[Check slot (1 hour) capacity limit]
+    N[Check slot 1 hour capacity limit]
     J[Atomic booking insert inside transaction]
     K[Send confirmation emails to user and admin]
     L[Return success]
